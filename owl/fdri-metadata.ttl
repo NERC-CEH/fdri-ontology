@@ -67,7 +67,7 @@ geo:location rdf:type owl:AnnotationProperty ;
                 rdfs:subPropertyOf prov:wasInfluencedBy ;
                 rdfs:domain :MaintenanceActivity ;
                 rdfs:range :Fault ;
-                rdfs:comment "A Maintenance Activity may address the cause of a Fault, resulting in that Fault being cleared."@en ;
+                rdfs:comment "Relates a Maintenance Activity to the Fault that the activity corrected or otherwise addressed."@en ;
                 rdfs:label "addressed fault"@en .
 
 
@@ -199,7 +199,7 @@ geo:location rdf:type owl:AnnotationProperty ;
 :deployedFacility rdf:type owl:ObjectProperty ;
                   rdfs:subPropertyOf :usedFacility ;
                   rdfs:domain :DeploymentActivity ;
-                  rdfs:comment "Relates a Deployment Activity to the Environmental Monitoring Facility that was deployed as a result if the activity."@en ;
+                  rdfs:comment "Relates a Deployment Activity to the Environmental Monitoring Facility that was deployed as a result of the activity."@en ;
                   rdfs:label "deployed facility"@en .
 
 
@@ -530,7 +530,7 @@ When `fdri:hasValue` is present on an item, this property SHOULD NOT be present 
                 rdfs:subPropertyOf prov:wasInfluencedBy ;
                 rdfs:domain prov:Activity ;
                 rdfs:range prov:Activity ;
-                rdfs:comment "The end of an Activity may be triggered by the completion of another Activity."@en ;
+                rdfs:comment "Relates an Activity to the Activity that it caused or triggered the end of."@en ;
                 rdfs:label "triggered end of"@en .
 
 
@@ -609,7 +609,7 @@ When this property is used to convey a datatype for `minValue`, `maxValue` and/o
 :withdrawnFacility rdf:type owl:ObjectProperty ;
                    rdfs:subPropertyOf :usedFacility ;
                    rdfs:domain :WithdrawalActivity ;
-                   rdfs:comment "Related a Withdrawal Activity to the Environmental Monitoring Facility that was withdrawn as a result of the activity."@en ;
+                   rdfs:comment "Relates a Withdrawal Activity to the Environmental Monitoring Facility that was withdrawn as a result of the activity."@en ;
                    rdfs:label "withdrawn facility"@en .
 
 
