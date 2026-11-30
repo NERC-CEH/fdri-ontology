@@ -1905,6 +1905,51 @@ records:
         constraints:
           - datatype: xsd:duration
 
+  DeploymentActivity:
+    label:
+      - value: Deployment Activity
+        lang: en
+    description:
+      - value: An Infrastructure Activity in which an Agent deploys an Environmental Monitoring Facility to a new location or to a parent Environmental Monitoring Facility.
+        lang: en
+    classUri: fdri:DeploymentActivity
+    shortCode: DeploymentActivity
+    extends: InfrastructureActivity
+    properties:
+      deployedFacility:
+        label:
+          - value: deployed facility
+            lang: en
+        description:
+          - value: Relates a Deployment Activity to the Environmental Monitoring Facility that was deployed as a result of the activity.
+            lang: en
+        propertyUri: fdri:deployedFacility
+        kind: object
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+      deployedOnFacility:
+        label:
+          - value: deployed on facility
+            lang: en
+        description:
+          - value: Relates a Deployment Activity to the Environmental Monitoring Facility on which the deployment was made.
+            lang: en
+        propertyUri: fdri:deployedOnFacility
+        kind: object
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+      triggeredStartOf:
+        label:
+          - value: triggered start of
+            lang: en
+        description:
+          - value: Relates an Activity to the Activity that it triggered the start of.
+            lang: en
+        propertyUri: fdri:triggeredStartOf
+        kind: object
+        constraints:
+          - record: Deployment
+
   DigitalDocument:
     label:
       - value: Digital document
@@ -3590,6 +3635,30 @@ records:
         constraints:
           - record: Thing
 
+  InfrastructureActivity:
+    label:
+      - value: Infrastructure Activity
+        lang: en
+    description:
+      - value: An activitiy in which an agent makes changes to some elements of the physical infrastructure of an environmental monitoring programme.
+        lang: en
+    classUri: fdri:InfrastructureActivity
+    shortCode: InfrastructureActivity
+    extends: Activity
+    properties:
+      usedFacility:
+        label:
+          - value: used facility
+            lang: en
+        description:
+          - value: TheRelates an Infrastructure Activity to the Environmental Monitoring Facility that was affected by or used in that activity.
+            lang: en
+        propertyUri: fdri:usedFacility
+        kind: object
+        repeatable: true
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+
   InternalDataProcessingConfiguration:
     label:
       - value: Internal Data Processing Configuration
@@ -3625,6 +3694,42 @@ records:
         repeatable: true
         constraints:
           - record: ConfigurationItem
+
+  MaintenanceActivity:
+    label:
+      - value: Maintenance Activity
+        lang: en
+    description:
+      - value: An Infrastructure Activity in which an Agent performs maintenance on an Environmental Monitoring Facility.
+        lang: en
+    classUri: fdri:MaintenanceActivity
+    shortCode: MaintenanceActivity
+    extends: InfrastructureActivity
+    properties:
+      maintainedFacility:
+        label:
+          - value: maintained facility
+            lang: en
+        description:
+          - value: Relates a Maintenance Activity to the Environmental Monitoring Facility affected by the activity.
+            lang: en
+        propertyUri: fdri:maintainedFacility
+        kind: object
+        repeatable: true
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+      addressedFault:
+        label:
+          - value: addressed fault
+            lang: en
+        description:
+          - value: Relates a Maintenance Activity to the Fault that the activity corrected or otherwise addressed.
+            lang: en
+        propertyUri: fdri:addressedFault
+        kind: object
+        repeatable: true
+        constraints:
+          - record: Fault
 
   Measure:
     label:
@@ -5401,3 +5506,48 @@ records:
     extends: ConceptScheme
     classUri: fdri:VariableScheme
     shortCode: VariableScheme
+
+  WithdrawalActivity:
+    label:
+      - value: Withdrawal Activity
+        lang: en
+    description:
+      - value: An Infrastructure Activity in which an Agent removes an Environmental Monitoring Facility from its currently deployed location, or parent Environmental Montioring Facility.
+        lang: en
+    classUri: fdri:WithdrawalActivity
+    shortCode: WithdrawalActivity
+    extends: InfrastructureActivity
+    properties:
+      withdrawnFacility:
+        label:
+          - value: withdrawn facility
+            lang: en
+        description:
+          - value: Relates a Withdrawal Activity to the Environmental Monitoring Facility that was withdrawn as a result of the activity.
+            lang: en
+        propertyUri: fdri:withdrawnFacility
+        kind: object
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+      withdrawnFromFacility:
+        label:
+          - value: withdrawn from facility
+            lang: en
+        description:
+          - value: Relates a Withdrawal Activity to the Environmental Monitoring Facility from which a child  Environmental Monitoring Facility was removed.
+            lang: en
+        propertyUri: fdri:withdrawnFromFacility
+        kind: object
+        constraints:
+          - record: EnvironmentalMonitoringFacility
+      triggeredEndOf:
+        label:
+          - value: triggered end of
+            lang: en
+        description:
+          - value: Relates an Activity to the Activity that it caused or triggered the end of.
+            lang: en
+        propertyUri: fdri:triggeredEndOf
+        kind: object
+        constraints:
+          - record: InfrastructureActivity

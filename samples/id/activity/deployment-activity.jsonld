@@ -1,0 +1,10 @@
+{
+    "$schema": "../../schema/DeploymentActivity.schema.json",
+    "@id": "http://fdri.ceh.ac.uk/id/activity/example-deployment-activity",
+    "@type": "http://fdri.ceh.ac.uk/vocab/metadata/DeploymentActivity",
+    "deployedFacility": {"@id": "http://fdri.ceh.ac.uk/id/facility/sensor-x"},
+    "deployedOnFacility": {"@id": "http://fdri.ceh.ac.uk/id/facility/platform-y"},
+    "startedAtTime": "2020-06-06T12:00:00Z",
+    "endedAtTime": "2020-06-06T14:00:00Z",
+    "triggeredStartOf": {"@id": "http://fdri.ceh.ac.uk/id/activity/deployment-of-x-on-y"}
+}
