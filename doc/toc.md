@@ -2,9 +2,9 @@
 
 ## Document Control
 
-**Date:** 2026-10-12
+**Date:** 2026-11-30
 **Author:** Kal Ahmed (kal.ahmed@epimorphics.com)
-**Version:** 0.8.0-DRAFT
+**Version:** 0.8.0
 **Status:** DRAFT
 
 ## Table of Contents

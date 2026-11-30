@@ -2,7 +2,7 @@
 
 Ticket numbers referenced in the CHANGELOG refer to issues in the GitHub repository at https://github.com/NERC-CEH/fdri-ontology/issues
 
-Unreleased
+DRAFT 0.8
 ----------
 * BREAKING: Replaced `fdri:sourceDataset` with `fdri:sourceCollection` on `fdri:TimeSeriesDataset`, to reference the `collection=` partition in the source bucket.
 * NON-BREAKIMG: Added `schema:minValue` and `schema:maxValue` as properties of `fdri:Measure` to support specifying an expected value range for observations of that measure. (#122)
