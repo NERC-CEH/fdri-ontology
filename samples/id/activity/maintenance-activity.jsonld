@@ -1,0 +1,20 @@
+{
+    "$schema": "../../schema/MaintenanceActivity.schema.json",
+    "@id": "http://fdri.ceh.ac.uk/id/activity/example-maintenance-activity",
+    "@type": "http://fdri.ceh.ac.uk/vocab/metadata/MaintenanceActivity",
+    "startedAtTime": "2024-06-06T12:00:00Z",
+    "endedAtTime": "2024-06-06T14:00:00Z",
+    "maintainedFacility": [
+        {"@id": "http://fdri.ceh.ac.uk/id/facility/sensor-x"}
+    ],
+    "qualifiedAssociation": [
+        {
+            "@id": "http://fdri.ceh.ac.uk/id/activity/example-maintenance-activity#agent-association",
+            "agent": {"@id": "http://fdri.ceh.ac.uk/id/agent/example-agent"},
+            "hadRole": {"@id": "http://fdri.ceh.ac.uk/ref/common/activity-role/field-engineer"},
+            "hadPlan": [
+                {"@id": "http://fdri.ceh.ac.uk/id/plan/sensor-maintenance-procedure"}
+            ]
+        }
+    ]
+}

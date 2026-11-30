@@ -107,7 +107,7 @@ The configuration used by an agent for an activity is captured by the `prov:hadP
 classDiagram
 class Activity ["prov:Activity"]
 class InfrastructureActivity["fdri:InfrastructureActivity"]
-class InfrastructureActivityType["fdri:InfrastructureActivityType"]
+class ActivityType["fdri:ActivityType"]
 class Concept["skos:Concept"]
 class Concept2["skos:Concept"]
 class EMFacility["fdri:EnvironmentalMonitoringFacility"]
@@ -115,20 +115,20 @@ class Agent["prov:Agent"]
 class Plan["prov:Plan"]
 
 Activity <|-- InfrastructureActivity
-InfrastructureActivity --> InfrastructureActivityType: dct_type
+InfrastructureActivity --> ActivityType: dct_type
 InfrastructureActivity --> EMFacility : fdri_usedFacility
 Activity --> Association: prov_qualifiedAssociation
 Association --> Concept2: prov_hadRole
 Association --> Agent: prov_agent
 Association --> Plan: prov_hadPlan
-InfrastructureActivityType --|> Concept
+ActivityType --|> Concept
 ```
 
 An `fdri:InfrastructureActivity` represents an activity that affects an `fdri:EnvironmentalMonitoringFacility`.
 
 The property `fdri:usedFacility` is a sub-property of `prov:used` and relates the activity to the facility or facilities used in or otherwise changed by the activity.
 
-The property `dct:type` relates an `fdri:InfrastructureActivity` to an `fdri:InfrastructureActivityType` which is a `skos:Concept` that defines the kind of activity being carried out.
+The property `dct:type` relates an `fdri:InfrastructureActivity` to an `fdri:ActivityType` which is a `skos:Concept` that defines the kind of activity being carried out.
 
 Amongst the properties inherited from `prov:Activity` is `prov:qualifiedAssociation` which relates the activity to an `prov:Agent` that was involved in the activity, a `skos:Concept` that defines the role played by the agent in the activity, and a `prov:Plan` which defines the procedure followed by the agent in executing the activity.
 
@@ -158,10 +158,10 @@ class Deployment["fdri:Deployment"]
 InfraActivity <|-- Dep
 Dep --> EMFacility: fdri_deployedFacility
 Dep --> EMFacility: fdri_deployedOnFacility
-Dep <-- Deployment: prov_wasGeneratedBy
+Dep --> Deployment: fdri_triggeredStartOf
 ```
 
-The class `fdri:DeploymentActivity` represents activities that result in the deployment of one or Environmental Monitoring Facilities into the field. These activities can be used as the trigger the start of an `fdri:Deployment` (represented by a `prov:wasGeneratedBy` property relating an `fdri:Deployment` to an `fdri:DeploymentActivity`).
+The class `fdri:DeploymentActivity` represents activities that result in the deployment of one or Environmental Monitoring Facilities into the field. These activities can be used as the trigger the start of an `fdri:Deployment` (represented by a `fdri:triggeredStartOf` property relating a `prov:Activity` to the `prov:Activity` which it caused to start).
 
 The properties `fdri:deployedFacility` and `fdri:deployedOnFacility` are both sub-properties of `fdri:usedFacility`, and relate the activity to the facility or facilities being deployed and optionally to the facility to which they are being deployed.
 
@@ -171,9 +171,11 @@ The following diagram shows how this model can be used to capture the deployment
 
 ```mermaid
 flowchart
-dep["Deployment of sensor x to platform y
-&lt;&lt;Deployment>>"] --wasGeneratedBy-->  depAct["Action of deploying sensor x to platform y
-&lt;&lt;DeploymentActivity>>"]
+depAct["Action of deploying sensor x to platform y
+&lt;&lt;DeploymentActivity>>"] --triggeredStartOf--> dep["Deployment of sensor x to platform y
+&lt;&lt;Deployment>>"]
+dep --deployedSystem--> x
+dep --deployedOnPlatform --> y
 depAct --deployedFacility--> x["Sensor x
 &lt;&lt;EnvironmentalMonitoringSensor>>"]
 depAct --deployedOnFacility--> y["Platform y
@@ -201,10 +203,10 @@ class With["fdri:WithdrawalActivity"]
 InfraActivity <|-- With
 With --> EMFacility: fdri_withdrawnFacility
 With --> EMFacility: fdri_withdrawnFromFacility
-With <-- Deployment: fdri_wasInvalidatedBy
+With --> Deployment: fdri_triggerdEndOf
 ```
 
-The class `fdri:WithdrawalActivity` represents activities that result in the withdrawal of one or more previously deployed facilities. These activities can be used as the trigger for the ending of an `fdri:Deployment`, as represented by the `prov:wasInvalidatedBy` property relating the `fdri:Deployment` to the `fdri:WithdrawalActivitiy`.
+The class `fdri:WithdrawalActivity` represents activities that result in the withdrawal of one or more previously deployed facilities. These activities can be used as the trigger for the ending of an `fdri:Deployment`, as represented by the `fdri:triggeredEndOf` property relating a `prov:Activity` to the `prov:Activity` that it caused to end.
 
 The properties `fdri:withdrawnFacility` and `fdri:withdrawnFromFacility` are both sub-properties of `fdri:usedFacility`, and relate the activity to the facility or facilities that were withdrawn and optionally to the facility that they were removed from.
 

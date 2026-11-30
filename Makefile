@@ -11,6 +11,7 @@ RECORDS = \
 	Condition \
 	Dataset \
 	Deployment \
+	DeploymentActivity \
 	DigitalDocument \
 	EnvironmentalMonitoringActivity \
 	EnvironmentalMonitoringPlatform \
@@ -20,6 +21,7 @@ RECORDS = \
 	ExternalDataProcessingConfiguration \
 	GeospatialFeatureOfInterest \
 	InternalDataProcessingConfiguration \
+	MaintenanceActivity \
 	Measure \
 	ObservationDataset \
 	OperatingRange \
@@ -30,7 +32,8 @@ RECORDS = \
 	SystemProperty \
 	TimeSeriesDataset \
 	TimeSeriesDefinition \
-	Variable
+	Variable \
+	WithdrawalActivity
 
 SCHEMAS = $(RECORDS:%=$(SCHEMA_BASE)/%.schema.json)
 CONTEXTS = $(RECORDS:%=$(CONTEXT_BASE)/%.context.jsonld)

@@ -55,15 +55,21 @@ geo:location rdf:type owl:AnnotationProperty ;
 #################################################################
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/IrregularPeriodicity
-:IrregularPeriodicity rdf:type rdfs:Datatype ;
-                      owl:oneOf ( "irregular" ) ;
-                      rdfs:comment "The literal \"irregular\", used as the `fdri:periodicity` of a series with no expected spacing between values."@en ;
-                      rdfs:label "irregular periodicity"@en .
+:IrregularPeriodicity rdf:type rdfs:Datatype .
 
 
 #################################################################
 #    Object Properties
 #################################################################
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/addressedFault
+:addressedFault rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf prov:wasInfluencedBy ;
+                rdfs:domain :MaintenanceActivity ;
+                rdfs:range :Fault ;
+                rdfs:comment "A Maintenance Activity may address the cause of a Fault, resulting in that Fault being cleared."@en ;
+                rdfs:label "addressed fault"@en .
+
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/affectedFacility
 :affectedFacility rdf:type owl:ObjectProperty ;
@@ -187,6 +193,22 @@ geo:location rdf:type owl:AnnotationProperty ;
            rdfs:range :ObservationDataset ;
            rdfs:comment "The subject Observation Dataset contains values that depends (directly or indirectly) on the values in the object Observation Dataset."@en ;
            rdfs:label "depends on" .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/deployedFacility
+:deployedFacility rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf :usedFacility ;
+                  rdfs:domain :DeploymentActivity ;
+                  rdfs:comment "Relates a Deployment Activity to the Environmental Monitoring Facility that was deployed as a result if the activity."@en ;
+                  rdfs:label "deployed facility"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/deployedOnFacility
+:deployedOnFacility rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf :usedFacility ;
+                    rdfs:domain :DeploymentActivity ;
+                    rdfs:comment "Relates a Deployment Activity to the Environmental Monitoring Facility on which the deployment was made."@en ;
+                    rdfs:label "deployed on facility"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/directDependsOn
@@ -338,6 +360,14 @@ When `fdri:hasValue` is present on an item, this property SHOULD NOT be present 
           rdfs:range dct:PeriodOfTime ;
           rdfs:comment "Relates a time-bound property or relationship to the period of time during which that property or relationship was valid."@en ;
           rdfs:label "interval"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/maintainedFacility
+:maintainedFacility rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf :usedFacility ;
+                    rdfs:domain :MaintenanceActivity ;
+                    rdfs:comment "Relates a Maintenance Activity to the Environmental Monitoring Facility affected by the activity."@en ;
+                    rdfs:label "maintained facility"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/measure
@@ -495,6 +525,32 @@ When `fdri:hasValue` is present on an item, this property SHOULD NOT be present 
         rdfs:label "status"@en .
 
 
+###  http://fdri.ceh.ac.uk/vocab/metadata/triggeredEndOf
+:triggeredEndOf rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf prov:wasInfluencedBy ;
+                rdfs:domain prov:Activity ;
+                rdfs:range prov:Activity ;
+                rdfs:comment "The end of an Activity may be triggered by the completion of another Activity."@en ;
+                rdfs:label "triggered end of"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/triggeredStartOf
+:triggeredStartOf rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf prov:wasInfluencedBy ;
+                  rdfs:domain prov:Activity ;
+                  rdfs:range prov:Activity ;
+                  rdfs:comment "The start of an Activity may be triggered by the end of another Activity."@en ;
+                  rdfs:label "triggered start of"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/usedFacility
+:usedFacility rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf prov:used ;
+              rdfs:range :EnvironmentalMonitoringFacility ;
+              rdfs:comment "Relates an Infrastructure Activity to the Environmental Monitoring Facility that was affected by or used in that activity."@en ;
+              rdfs:label "used facility"@en .
+
+
 ###  http://fdri.ceh.ac.uk/vocab/metadata/uses
 :uses rdf:type owl:ObjectProperty ;
       rdfs:range :ObservationDataset ;
@@ -547,6 +603,22 @@ When this property is used to convey a datatype for `minValue`, `maxValue` and/o
                rdfs:range :DataProcessingActivity ;
                rdfs:comment "Relates a resource to the activity that modified the resource in some way."@en ;
                rdfs:label "was modified by"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/withdrawnFacility
+:withdrawnFacility rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf :usedFacility ;
+                   rdfs:domain :WithdrawalActivity ;
+                   rdfs:comment "Related a Withdrawal Activity to the Environmental Monitoring Facility that was withdrawn as a result of the activity."@en ;
+                   rdfs:label "withdrawn facility"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/withdrawnFromFacility
+:withdrawnFromFacility rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf :usedFacility ;
+                       rdfs:domain :WithdrawalActivity ;
+                       rdfs:comment "Relates a Withdrawal Activity to the Environmental Monitoring Facility from which a child  Environmental Monitoring Facility was removed."@en ;
+                       rdfs:label "withdrawn from facility"@en .
 
 
 ###  http://purl.org/dc/terms/conformsTo
@@ -810,8 +882,8 @@ More specific sub-properties `fdri:dependencyNote` and `fdri:deploymentVariance`
 :periodicity rdf:type owl:DatatypeProperty ;
              rdfs:subPropertyOf owl:topDataProperty ;
              rdfs:range [ rdf:type rdfs:Datatype ;
-                          owl:unionOf ( xsd:duration
-                                        :IrregularPeriodicity
+                          owl:unionOf ( :IrregularPeriodicity
+                                        xsd:duration
                                       )
                         ] ;
              rdfs:comment "The expected spacing between consecutive values, given as an ISO 8601 duration. There is at most one value in each period. The literal \"irregular\" means there is no expected spacing between values."@en ;
@@ -900,18 +972,18 @@ More specific sub-properties `fdri:dependencyNote` and `fdri:deploymentVariance`
               rdfs:label "source bucket"@en .
 
 
-###  http://fdri.ceh.ac.uk/vocab/metadata/sourceColumnName
-:sourceColumnName rdf:type owl:DatatypeProperty ;
-                  rdfs:range xsd:string ;
-                  rdfs:comment "The name of the column within a source dataset that contain values for an FDRI dataset."@en ;
-                  rdfs:label "source column name"@en .
-
-
 ###  http://fdri.ceh.ac.uk/vocab/metadata/sourceCollection
 :sourceCollection rdf:type owl:DatatypeProperty ;
                   rdfs:range xsd:string ;
                   rdfs:comment "The name of the collection in an AWS S3 bucket which contains the values for an FDRI dataset."@en ;
                   rdfs:label "source collection"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/sourceColumnName
+:sourceColumnName rdf:type owl:DatatypeProperty ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "The name of the column within a source dataset that contain values for an FDRI dataset."@en ;
+                  rdfs:label "source column name"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/sourceTimeColumnName
@@ -1240,29 +1312,28 @@ Instances of this class are used to define the properties by which the behaviour
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/DataProcessingActivity
 :DataProcessingActivity rdf:type owl:Class ;
-                             rdfs:subClassOf prov:Activity ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty prov:qualifiedAssociation ;
-                               owl:someValuesFrom [ rdf:type owl:Class ;
-                                                    owl:intersectionOf ( prov:Association
-                                                                         [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty prov:hadPlan ;
-                                                                           owl:someValuesFrom :DataProcessingConfiguration
-                                                                         ] 
-                                                                         [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty prov:agent ;
-                                                                           owl:someValuesFrom :Agent
-                                                                         ]
-                                                                       )         
-                                                  ]
-                             ] ,
-                             [
-                               rdf:type owl:Restriction ;
-                               owl:onProperty prov:qualifiedUsage ;
-                               owl:someValuesFrom prov:Usage
-                             ] ;
-                             rdfs:comment "An activity in which an agent applies a data processing configuration to one or more input datasets to generate or modify one or more output datasets."@en ;
-                             rdfs:label "Data Processing Activity"@en .
+                        rdfs:subClassOf prov:Activity ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty prov:qualifiedAssociation ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( prov:Association
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty prov:agent ;
+                                                                                      owl:someValuesFrom :Agent
+                                                                                    ]
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty prov:hadPlan ;
+                                                                                      owl:someValuesFrom :DataProcessingConfiguration
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ] ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty prov:qualifiedUsage ;
+                                          owl:someValuesFrom prov:Usage
+                                        ] ;
+                        rdfs:comment "An activity in which an agent applies a data processing configuration to one or more input datasets to generate or modify one or more output datasets."@en ;
+                        rdfs:label "Data Processing Activity"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/DataProcessingConfiguration
@@ -1374,6 +1445,18 @@ A Data Processing Configuration is defined as a sub-type of `prov:Plan` allowing
 
 A deployment may be associated with a platform on which the sensors or systems were deployed."""@en ;
             rdfs:label "Deployment"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/DeploymentActivity
+:DeploymentActivity rdf:type owl:Class ;
+                    rdfs:subClassOf :InfrastructureActivity ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty :triggeredStartOf ;
+                                      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onClass :Deployment
+                                    ] ;
+                    rdfs:comment "An Infrastructure Activity in which an Agent deploys an Environmental Monitoring Facility to a new location or to a parent Environmental Monitoring Facility."@en ;
+                    rdfs:label "Deployment Activity"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/Dimension
@@ -2124,6 +2207,18 @@ A persistent or unresolved fault may be represented by using an interval with no
              rdfs:label "Indexed Item"@en .
 
 
+###  http://fdri.ceh.ac.uk/vocab/metadata/InfrastructureActivity
+:InfrastructureActivity rdf:type owl:Class ;
+                        rdfs:subClassOf prov:Activity ,
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :usedFacility ;
+                                          owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                          owl:onClass :EnvironmentalMonitoringFacility
+                                        ] ;
+                        rdfs:comment "An activitiy in which an agent makes changes to some elements of the physical infrastructure of an environmental monitoring programme."@en ;
+                        rdfs:label "Infrastructure Activity"@en .
+
+
 ###  http://fdri.ceh.ac.uk/vocab/metadata/InternalDataProcessingConfiguration
 :InternalDataProcessingConfiguration rdf:type owl:Class ;
                                      rdfs:subClassOf :DataProcessingConfiguration ,
@@ -2142,6 +2237,20 @@ Configuration values are conveyed by a collection of Configiration Items (`fdri:
 
 A current configuration MAY consist of multiple `fdri:ConfigurationItem` instances providing configuration details for different data processing methods."""@en ;
                                      rdfs:label "Internal Data Processing Configuration"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/IrregularPeriodicity
+:IrregularPeriodicity rdf:type owl:Class ;
+                      owl:equivalentClass [ rdf:type owl:Class ;
+                                            owl:oneOf rdf:nil
+                                          ] .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/MaintenanceActivity
+:MaintenanceActivity rdf:type owl:Class ;
+                     rdfs:subClassOf :InfrastructureActivity ;
+                     rdfs:comment "An Infrastructure Activity in which an Agent performs maintenance on an Environmental Monitoring Facility."@en ;
+                     rdfs:label "Maintenance Activity"@en .
 
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/Measure
@@ -2817,6 +2926,18 @@ A Time-Series Definition captures the information that is common across multiple
                 rdfs:label "Variable Scheme"@en .
 
 
+###  http://fdri.ceh.ac.uk/vocab/metadata/WithdrawalActivity
+:WithdrawalActivity rdf:type owl:Class ;
+                    rdfs:subClassOf :InfrastructureActivity ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty :triggeredEndOf ;
+                                      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onClass :Deployment
+                                    ] ;
+                    rdfs:comment "An Infrastructure Activity in which an Agent removes an Environmental Monitoring Facility from its currently deployed location, or parent Environmental Montioring Facility."@en ;
+                    rdfs:label "Withdrawal Activity"@en .
+
+
 ###  http://qudt.org/schema/qudt/Unit
 <http://qudt.org/schema/qudt/Unit> rdf:type owl:Class .
 
@@ -2950,6 +3071,10 @@ iop:Variable rdf:type owl:Class .
 #################################################################
 #    Annotations
 #################################################################
+
+:IrregularPeriodicity rdfs:comment "The literal \"irregular\", used as the `fdri:periodicity` of a series with no expected spacing between values."@en ;
+                      rdfs:label "irregular periodicity"@en .
+
 
 geo: <http://purl.org/dc/elements/1.1/date> "$Date: 2009/04/20 15:00:30 $" ;
      <http://purl.org/dc/elements/1.1/description> """A vocabulary for representing latitude, longitude and

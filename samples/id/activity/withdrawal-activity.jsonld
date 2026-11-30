@@ -1,0 +1,10 @@
+{
+    "$schema": "../../schema/WithdrawalActivity.schema.json",
+    "@id": "http://fdri.ceh.ac.uk/id/activity/example-withdrawal-activity",
+    "@type": "http://fdri.ceh.ac.uk/vocab/metadata/WithdrawalActivity",
+    "startedAtTime": "2024-06-06T12:00:00Z",
+    "endedAtTime": "2024-06-06T14:00:00Z",
+    "withdrawnFacility": {"@id": "http://fdri.ceh.ac.uk/id/facility/sensor-x"},
+    "withdrawnFromFacility": {"@id": "http://fdri.ceh.ac.uk/id/facility/platform-y"},
+    "triggeredEndOf": {"@id": "http://fdri.ceh.ac.uk/id/activity/deployment-of-x-on-y"}
+}
