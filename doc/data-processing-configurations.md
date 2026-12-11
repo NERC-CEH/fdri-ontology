@@ -103,6 +103,7 @@ classDiagram
   ConfigurationItem --> Period: fdri_observationInterval
   ConfigurationItem --> Arg: fdri_argument
   ConfigurationItem --> Flag: fdri_operationalFlag
+  ConfigurationItem --> Flag: fdri_coreFlag
   Method --> Param: fdri_parameter
   Arg --> Param: fdri_parameter
   Arg --> PropertyValue: fdri_hasValue
@@ -116,8 +117,9 @@ classDiagram
 An `fdri:ConfigurationItem` resource has:
 
 * a required `fdri:method` property which specifies the configuration method
-* a required `fdri:operationalFlag` property which specifies which flag value should be used
+* a required `fdri:operationalFlag` property which specifies which operational flag value should be used
 * a required `fdri:interval` property which specifies the processing data range during which the configuration item applies
+* an optional `fdri:coreFlag` property which specifies which core flag value should be used
 * an optional `fdri:observationInterval` property which specifies the date range of the observations to which the configuration item applies
 * zero or more `fdri:argument` properties that specify the arguments passed to the configuration method.
 * an optional `dct:replaces` property which relates the `fdri:ConfigurationItem` to the preceding `fdri:ConfigurationItem` which it replaces

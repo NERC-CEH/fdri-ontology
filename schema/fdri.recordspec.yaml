@@ -1163,10 +1163,18 @@ records:
           - record: DataProcessingMethod
       operationalFlag:
         description:
-          - value: A reference to the flag that should be applied for this processing configuration.
+          - value: A reference to the operational flag that should be applied for this processing configuration.
             language: en
         propertyUri: fdri:operationalFlag
         required: true
+        kind: object
+        constraints:
+          - record: FlagValue
+      coreFlag:
+        description:
+          - value: A reference to the core flag that should be applied for this processing configuration.
+            language: en
+        propertyUri: fdri:coreFlag
         kind: object
         constraints:
           - record: FlagValue
