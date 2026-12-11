@@ -2,6 +2,10 @@
 
 Ticket numbers referenced in the CHANGELOG refer to issues in the GitHub repository at https://github.com/NERC-CEH/fdri-ontology/issues
 
+UNRELEASED
+----------
+* NON-BREAKING: Added isVersionOf (dct:isVersionOf) to EnvironmentalMonitoringNetwork, so a network can be recorded as a version of another network.
+
 DRAFT 0.8
 ----------
 * BREAKING: Replaced `fdri:sourceDataset` with `fdri:sourceCollection` on `fdri:TimeSeriesDataset`, to reference the `collection=` partition in the source bucket.
