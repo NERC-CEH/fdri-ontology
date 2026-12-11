@@ -1162,6 +1162,10 @@ The `fdri:property` property references the `fdri:Variable` that defines the con
                                      owl:minCardinality "1"^^xsd:nonNegativeInteger
                                    ] ,
                                    [ rdf:type owl:Restriction ;
+                                     owl:onProperty :operationalFlag ;
+                                     owl:cardinality "1"^^xsd:nonNegativeInteger
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
                                      owl:onProperty :observationInterval ;
                                      owl:minCardinality "0"^^xsd:nonNegativeInteger
                                    ] ,

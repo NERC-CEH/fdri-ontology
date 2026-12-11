@@ -95,12 +95,14 @@ classDiagram
   class Method["fdri:DataProcessingMethod"]
   class Arg["fdri:ConfigurationArgument"]
   class ArgList["fdri:ConfigurationArgumentList"]
+  class Flag["fdri:FlagValue"]
   class Concept["skos:Concept"]
 
   ConfigurationItem --> Method: fdri_method
   ConfigurationItem --> Period: fdri_interval
   ConfigurationItem --> Period: fdri_observationInterval
   ConfigurationItem --> Arg: fdri_argument
+  ConfigurationItem --> Flag: fdri_operationalFlag
   Method --> Param: fdri_parameter
   Arg --> Param: fdri_parameter
   Arg --> PropertyValue: fdri_hasValue
@@ -114,6 +116,7 @@ classDiagram
 An `fdri:ConfigurationItem` resource has:
 
 * a required `fdri:method` property which specifies the configuration method
+* a required `fdri:operationalFlag` property which specifies which flag value should be used
 * a required `fdri:interval` property which specifies the processing data range during which the configuration item applies
 * an optional `fdri:observationInterval` property which specifies the date range of the observations to which the configuration item applies
 * zero or more `fdri:argument` properties that specify the arguments passed to the configuration method.

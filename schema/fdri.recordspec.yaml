@@ -1161,6 +1161,15 @@ records:
         kind: object
         constraints:
           - record: DataProcessingMethod
+      operationalFlag:
+        description:
+          - value: A reference to the flag that should be applied for this processing configuration.
+            language: en
+        propertyUri: fdri:operationalFlag
+        required: true
+        kind: object
+        constraints:
+          - record: FlagValue
       observationInterval:
         description:
           - value: The period of observational data that this configuration applies to.
