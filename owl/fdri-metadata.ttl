@@ -247,6 +247,22 @@ geo:location rdf:type owl:AnnotationProperty ;
           rdfs:label "flag type"@en .
 
 
+###  http://fdri.ceh.ac.uk/vocab/metadata/operationFlag
+:operationFlag rdf:type owl:ObjectProperty ;
+          rdfs:domain :ConfigurationItem ;
+          rdfs:range :FlagValue ;
+          rdfs:comment "References the operation flag to be used by a processing configuration."@en ;
+          rdfs:label "Operation flag"@en .
+
+
+###  http://fdri.ceh.ac.uk/vocab/metadata/coreFlag
+:coreFlag rdf:type owl:ObjectProperty ;
+          rdfs:domain :ConfigurationItem ;
+          rdfs:range :FlagValue ;
+          rdfs:comment "References the core flag to be used by a processing configuration."@en ;
+          rdfs:label "Core flag"@en .
+
+
 ###  http://fdri.ceh.ac.uk/vocab/metadata/group
 :group rdf:type owl:ObjectProperty ;
        rdfs:range :FacilityGroup ;
@@ -1237,6 +1253,14 @@ The `fdri:property` property references the `fdri:Variable` that defines the con
                                    [ rdf:type owl:Restriction ;
                                      owl:onProperty :method ;
                                      owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty :operationFlag ;
+                                     owl:cardinality "1"^^xsd:nonNegativeInteger
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty :coreFlag ;
+                                     owl:minCardinality "0"^^xsd:nonNegativeInteger
                                    ] ,
                                    [ rdf:type owl:Restriction ;
                                      owl:onProperty :observationInterval ;
