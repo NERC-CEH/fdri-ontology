@@ -4,7 +4,7 @@ Ticket numbers referenced in the CHANGELOG refer to issues in the GitHub reposit
 
 UNRELEASED
 ----------
-* NON-BREAKING: Added isVersionOf (dct:isVersionOf) to EnvironmentalMonitoringNetwork, so a network can be recorded as a version of another network.
+* NON-BREAKING: Added `isVersionOf` (`dct:isVersionOf`) to `fdri:EnvironmentalMonitoringNetwork` in the ontology and record spec, so a network can be recorded as a version of another network.
 
 DRAFT 0.8
 ----------
