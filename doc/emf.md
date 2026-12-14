@@ -18,7 +18,7 @@ An `fdri:EnvironmentalMonitoringFacility` may have:
 * Any number of `fdri:Measure`s detailing the ways in which the `fdri:Variables` are captured (units, aggregation, periodicity).
 * Any number of `sosa:Feature`s listing the environmental features monitored by the facility.
 
-An `fdri:EnvironmentalMonitoringNetwork` is a collection of `fdri:EnvironmentalMonitoringFacility` instances which are used for some common monitoring purpose.
+An `fdri:EnvironmentalMonitoringNetwork` is a collection of `fdri:EnvironmentalMonitoringFacility` instances which are used for some common monitoring purpose. A network may be a version of (`dct:isVersionOf`) another network, for example a working copy of a network whose changes are later released into it.
 
 An `fdri:EnvironmentalMonitoringProgramme` is a programme of work which makes use of one or more `fdri:EnvironmentalMonitoringNetwork` and/or `fdri:EnvironmentalMonitoringFacility` instances to deliver its outcomes.
 
@@ -90,6 +90,7 @@ Facility --> Activity: prov_wasGeneratedBy
 Facility --> Activity: prov_wasInvalidatedBy
 Facility --> Facility: dct_hasPart
 Network --> Network: dct_hasPart
+Network --> Network: dct_isVersionOf
 Programme --> Programme: dct_hasPart
 ```
 

@@ -626,6 +626,10 @@ dct:conformsTo rdf:type owl:ObjectProperty ;
                rdfs:subPropertyOf dct:relation .
 
 
+###  http://purl.org/dc/terms/isVersionOf
+dct:isVersionOf rdf:type owl:ObjectProperty .
+
+
 ###  http://purl.org/dc/terms/replaces
 dct:replaces rdf:type owl:ObjectProperty .
 
@@ -1656,8 +1660,18 @@ The derived classes `fdri:EnvironmentalMonitoringSite`, `fdri:EnvironmentalMonit
 
 ###  http://fdri.ceh.ac.uk/vocab/metadata/EnvironmentalMonitoringNetwork
 :EnvironmentalMonitoringNetwork rdf:type owl:Class ;
-                                rdfs:subClassOf <https://digital.ceh.ac.uk/ontology/doo/EnvironmentalMonitoringNetwork> ;
-                                rdfs:comment "A collection of infrastructure elements (`fdri:EnvironmentalMonitoringFacility`) which are used together for some environmental monitoring purpose."@en ;
+                                rdfs:subClassOf <https://digital.ceh.ac.uk/ontology/doo/EnvironmentalMonitoringNetwork> ,
+                                                [ rdf:type owl:Restriction ;
+                                                  owl:onProperty dct:isVersionOf ;
+                                                  owl:allValuesFrom :EnvironmentalMonitoringNetwork
+                                                ] ,
+                                                [ rdf:type owl:Restriction ;
+                                                  owl:onProperty dct:isVersionOf ;
+                                                  owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                ] ;
+                                rdfs:comment """A collection of infrastructure elements (`fdri:EnvironmentalMonitoringFacility`) which are used together for some environmental monitoring purpose.
+
+An Environmental Monitoring Network may be a version of (`dct:isVersionOf`) another Environmental Monitoring Network, for example a working copy of a network whose changes are later released into it."""@en ;
                                 rdfs:label "Environmental Monitoring Network"@en .
 
 

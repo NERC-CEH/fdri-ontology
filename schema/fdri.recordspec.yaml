@@ -2469,6 +2469,18 @@ records:
         repeatable: true
         constraints:
           - record: EnvironmentalMonitoringNetwork
+      isVersionOf:
+        label:
+          - value: is version of
+            lang: en
+        description:
+          - value: |
+              The network that this network is a version of, for example a private working copy of a public network.
+            lang: en
+        propertyUri: dct:isVersionOf
+        kind: object
+        constraints:
+          - record: EnvironmentalMonitoringNetwork
       utilisedBy:
         label:
           - value: utilised by
