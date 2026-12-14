@@ -1161,11 +1161,11 @@ records:
         kind: object
         constraints:
           - record: DataProcessingMethod
-      operationalFlag:
+      operationFlag:
         description:
           - value: A reference to the operational flag that should be applied for this processing configuration.
             language: en
-        propertyUri: fdri:operationalFlag
+        propertyUri: fdri:operationFlag
         required: true
         kind: object
         constraints:
