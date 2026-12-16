@@ -160,8 +160,8 @@ classDiagram
 An `fdri:ConfigurationItem` resource has:
 
 * a required `fdri:method` property which specifies the configuration method
-* a required `fdri:operationFlag` property which specifies which operational flag value should be used
 * a required `fdri:interval` property which specifies the processing data range during which the configuration item applies
+* an optional `fdri:operationFlag` property which specifies which operational flag value should be used. This should be set for all correction, QC and infill configs.
 * an optional `fdri:coreFlag` property which specifies which core flag value should be used. Currently intended for QC configs only, where we need to specify whether the core flag used should be "removed" or "suspicious". The processor will default to "removed" if not given.
 * an optional `fdri:observationInterval` property which specifies the date range of the observations to which the configuration item applies
 * zero or more `fdri:argument` properties that specify the arguments passed to the configuration method.
